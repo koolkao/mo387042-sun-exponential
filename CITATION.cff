@@ -16,7 +16,7 @@ abstract: >-
   family (u = m^2+3, m a positive even integer, z = u^(m^2/2) m, x = uz, y = m^2 z). The reduction to
   z^(u-v-1) = v u^v (u = x/z, v = y/z) is a paper argument. No claim of completeness is made. Preliminary version;
   written by Claude Code agents directed by the author.
-version: 0.1.1
+version: 0.1.2
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo387042-sun-exponential"
