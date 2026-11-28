@@ -3,10 +3,15 @@ import Mathlib
 /-!
 # Solutions of `x^y y^z = z^x` missing from Sun's list (MathOverflow 387042)
 
-Stand-alone check, Lean v4.33.1 / Mathlib 0df444a.
-* `sol_1875`, `sol_3375`, `sol_25600`, `sol_31104`: the four new solutions found by the search in `code/`.
-* `family`: for every `u ≥ 3`, `(x, y, z) = (u z, (u - 2) z, z)` with `z = u^(u-2) (u - 2)` is a solution
-  with `x ≠ z`; it contains `(9,3,3)`, `(128,64,32)`, `(1875,1125,375)`, `(31104,20736,5184)`.
+Lean v4.33.1 / Mathlib 0df444a.
+* `sol_1875`, `sol_3375`, `sol_25600`, `sol_31104`: the equation holds for the four triples outside Sun's list
+  found by the search in `code/` (that they satisfy `x, y, z ≥ 2`, `x ≠ z` and lie outside the list is checked
+  for `(1875, 1125, 375)` in `not_conj1`, and is evident for the others).
+* `family`: the identity behind the family `(x, y, z) = (u z, (u - 2) z, z)`, `z = u^(u-2) (u - 2)` (`u = k + 2`).
+* `family_solution`: for every `u ≥ 3` (`k ≥ 1`) this triple satisfies `x, y, z ≥ 2`, `x ≠ z` and the equation.
+* `infinitely_many`: the set of solutions with `x, y, z ≥ 2` and `x ≠ z` is infinite.
+* `family2`: the identity behind the second family `u = m² + 3`, `m = 2 j` even, `z = u^(m²/2) m`,
+  `x = u z`, `y = m² z`.
 * `not_conj1`: Sun's Conjecture 1 (exactly the statement of the Left to Solve problem `mo-387042`) is false.
 -/
 
@@ -48,6 +53,62 @@ theorem family (k : ℕ) :
         rw [mul_pow, mul_pow, mul_pow, pow_mul, pow_add]; ring
     _ = z ^ ((k + 2) * z) := by rw [← hz, ← pow_add]; congr 1; ring
 
+/-- For `k ≥ 1` (`u = k + 2 ≥ 3`) the family gives a solution with `x, y, z ≥ 2` and `x ≠ z`. -/
+theorem family_solution (k : ℕ) (hk : 1 ≤ k) :
+    let z := (k + 2) ^ k * k
+    let x := (k + 2) * z
+    let y := k * z
+    2 ≤ x ∧ 2 ≤ y ∧ 2 ≤ z ∧ x ≠ z ∧ x ^ y * y ^ z = z ^ x := by
+  intro z x y
+  have hz : 3 ≤ z := by
+    have h1 : 3 ≤ (k + 2) ^ k := by
+      calc 3 ≤ k + 2 := by omega
+        _ = (k + 2) ^ 1 := (pow_one _).symm
+        _ ≤ (k + 2) ^ k := Nat.pow_le_pow_right (by omega) hk
+    calc 3 ≤ (k + 2) ^ k := h1
+      _ ≤ (k + 2) ^ k * k := Nat.le_mul_of_pos_right _ (by omega)
+  refine ⟨?_, ?_, by omega, ?_, family k⟩
+  · show 2 ≤ (k + 2) * z; nlinarith
+  · show 2 ≤ k * z; nlinarith
+  · show (k + 2) * z ≠ z; intro h; nlinarith
+
+/-- There are infinitely many solutions of `x^y y^z = z^x` with `x, y, z ≥ 2` and `x ≠ z`. -/
+theorem infinitely_many :
+    {t : ℕ × ℕ × ℕ | 2 ≤ t.1 ∧ 2 ≤ t.2.1 ∧ 2 ≤ t.2.2 ∧ t.1 ≠ t.2.2 ∧
+      t.1 ^ t.2.1 * t.2.1 ^ t.2.2 = t.2.2 ^ t.1}.Infinite := by
+  let f : ℕ → ℕ × ℕ × ℕ := fun j =>
+    ((j + 3) * ((j + 3) ^ (j + 1) * (j + 1)), (j + 1) * ((j + 3) ^ (j + 1) * (j + 1)),
+      (j + 3) ^ (j + 1) * (j + 1))
+  apply Set.infinite_of_injective_forall_mem (f := f)
+  · intro a b hab
+    simp only [f, Prod.mk.injEq] at hab
+    obtain ⟨h1, -, h3⟩ := hab
+    rw [h3] at h1
+    have hpos : 0 < (b + 3) ^ (b + 1) * (b + 1) := by positivity
+    have := Nat.eq_of_mul_eq_mul_right hpos h1
+    omega
+  · intro j
+    obtain ⟨h1, h2, h3, h4, h5⟩ := family_solution (j + 1) (by omega)
+    exact ⟨h1, h2, h3, h4, h5⟩
+
+/-- The second family: `m = 2 j`, `u = m² + 3 = 4 j² + 3`, `z = u^(2 j²) (2 j)`, `x = u z`, `y = 4 j² z`. -/
+theorem family2 (j : ℕ) :
+    ((4 * j ^ 2 + 3) * ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j))) ^
+        (4 * j ^ 2 * ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j))) *
+      (4 * j ^ 2 * ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j))) ^ ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j)) =
+    ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j)) ^
+      ((4 * j ^ 2 + 3) * ((4 * j ^ 2 + 3) ^ (2 * j ^ 2) * (2 * j))) := by
+  set u := 4 * j ^ 2 + 3 with hu
+  set z := u ^ (2 * j ^ 2) * (2 * j) with hz
+  have hsq : u ^ (4 * j ^ 2) * (4 * j ^ 2) = z ^ 2 := by
+    rw [hz, mul_pow, ← pow_mul]; ring
+  clear_value u z
+  calc (u * z) ^ (4 * j ^ 2 * z) * (4 * j ^ 2 * z) ^ z
+      = (u ^ (4 * j ^ 2) * (4 * j ^ 2)) ^ z * z ^ (4 * j ^ 2 * z + z) := by
+        rw [mul_pow, mul_pow, mul_pow, pow_mul, pow_add]; ring
+    _ = z ^ (u * z) := by
+        rw [hsq, ← pow_mul, ← pow_add, hu]; congr 1; ring
+
 /-- Sun's Conjecture 1, as in the Left to Solve statement `OMA.S_mo_387042.main`, is false. -/
 theorem not_conj1 :
     ¬ ∀ x y z : ℕ, 2 ≤ x → 2 ≤ y → 2 ≤ z → x ^ y * y ^ z = z ^ x → x ≠ z →
@@ -62,4 +123,7 @@ theorem not_conj1 :
 #print axioms sol_25600
 #print axioms sol_31104
 #print axioms family
+#print axioms family_solution
+#print axioms infinitely_many
+#print axioms family2
 #print axioms not_conj1

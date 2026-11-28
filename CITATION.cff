@@ -8,13 +8,15 @@ authors:
 type: software
 abstract: >-
   Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of
-  x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four new solutions, (1875,1125,375),
-  (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the
-  infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. The four solutions, the family and
-  the negation of the conjecture are machine-checked in Lean 4 / Mathlib (Lean v4.33.1). A reduction to
-  z^(u-v-1) = v u^v (u = x/z, v = y/z) and a second family (u = m^2+3, m even) are paper observations. No claim of
-  completeness is made. Preliminary version; written by Claude Code agents directed by the author.
-version: 0.1.0
+  x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four solutions outside that list,
+  (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth
+  numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. Machine-checked
+  in Lean 4 / Mathlib (Lean v4.33.1, Mathlib 0df444a): the four identities, the family with x, y, z >= 2 and
+  x != z, the infinitude of the solution set, the negation of the conjecture, and the identity behind a second
+  family (u = m^2+3, m a positive even integer, z = u^(m^2/2) m, x = uz, y = m^2 z). The reduction to
+  z^(u-v-1) = v u^v (u = x/z, v = y/z) is a paper argument. No claim of completeness is made. Preliminary version;
+  written by Claude Code agents directed by the author.
+version: 0.1.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo387042-sun-exponential"
@@ -24,3 +26,10 @@ references:
     title: "On the equations x^y y^z = z^x and w^x + x^y + y^z = z^w (MathOverflow question 387042)"
     authors: [{family-names: Sun, given-names: Zhi-Wei}]
     url: "https://mathoverflow.net/questions/387042"
+  - type: generic
+    title: "Algebraic and transcendental solutions of some exponential equations"
+    authors:
+      - {family-names: Sondow, given-names: Jonathan}
+      - {family-names: Marques, given-names: Diego}
+    identifiers:
+      - {type: other, value: "arXiv:1108.6096"}
