@@ -4,7 +4,7 @@ title: "Infinitely many solutions of x^y y^z = z^x with x != z: a counterexample
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of

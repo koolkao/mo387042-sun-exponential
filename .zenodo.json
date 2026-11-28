@@ -5,7 +5,7 @@
   "creators": [
     {
       "name": "Kao, Ming-Chih",
-      "affiliation": "Stanford University"
+      "orcid": "0000-0001-7274-9430"
     }
   ],
   "description": "Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four solutions outside that list, (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. Machine-checked in Lean 4 / Mathlib (Lean v4.33.1, Mathlib 0df444a): the four identities, the family with x, y, z >= 2 and x != z, the infinitude of the solution set, the negation of the conjecture, and the identity behind a second family (u = m^2+3, m a positive even integer, z = u^(m^2/2) m, x = uz, y = m^2 z). The reduction to z^(u-v-1) = v u^v (u = x/z, v = y/z) is a paper argument. No claim of completeness is made. Preliminary version; written by Claude Code agents directed by the author.",
