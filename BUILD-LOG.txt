@@ -1,7 +1,15 @@
-gate: busy=12/14 waited=0s freeGB=20 at 2026-11-28T08:19:56Z
-'sol_1875' depends on axioms: [propext]
-'sol_3375' depends on axioms: [propext]
-'sol_25600' depends on axioms: [propext]
-'sol_31104' depends on axioms: [propext]
-'family' depends on axioms: [propext]
-'not_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Fresh clone of 867d308, .lake/packages copied from a local Mathlib 0df444a build (no download)
+$ lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lake build
+ℹ [8706/8707] Built Check (27s)
+info: Check.lean:121:0: 'sol_1875' depends on axioms: [propext]
+info: Check.lean:122:0: 'sol_3375' depends on axioms: [propext]
+info: Check.lean:123:0: 'sol_25600' depends on axioms: [propext]
+info: Check.lean:124:0: 'sol_31104' depends on axioms: [propext]
+info: Check.lean:125:0: 'family' depends on axioms: [propext]
+info: Check.lean:126:0: 'family_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:127:0: 'infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:128:0: 'family2' depends on axioms: [propext]
+info: Check.lean:129:0: 'not_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8707 jobs).
