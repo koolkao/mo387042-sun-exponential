@@ -1,0 +1,27 @@
+{
+  "title": "Infinitely many solutions of x^y y^z = z^x with x != z: a counterexample to a conjecture of Z.-W. Sun (MathOverflow 387042)",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Kao, Ming-Chih",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four new solutions, (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. The four solutions, the family and the negation of the conjecture are machine-checked in Lean 4 / Mathlib (Lean v4.33.1). A reduction to z^(u-v-1) = v u^v (u = x/z, v = y/z) and a second family (u = m^2+3, m even) are paper observations. No claim of completeness is made. Preliminary version; written by Claude Code agents directed by the author.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "exponential Diophantine equation",
+    "Zhi-Wei Sun",
+    "counterexample",
+    "Lean 4",
+    "MathOverflow"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathoverflow.net/questions/387042",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

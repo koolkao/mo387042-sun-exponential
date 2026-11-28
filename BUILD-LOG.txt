@@ -1,0 +1,7 @@
+gate: busy=12/14 waited=0s freeGB=20 at 2026-11-28T08:19:56Z
+'sol_1875' depends on axioms: [propext]
+'sol_3375' depends on axioms: [propext]
+'sol_25600' depends on axioms: [propext]
+'sol_31104' depends on axioms: [propext]
+'family' depends on axioms: [propext]
+'not_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
